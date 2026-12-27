@@ -3,8 +3,11 @@ name: Lint & Validate
 on:
   pull_request:
   push:
-    branches-ignore:
+    branches:
       - main
+
+permissions:
+  contents: read
 
 jobs:
   validate:
@@ -52,6 +55,16 @@ jobs:
           if missing_in_schema:
               errors.append(f"Options not in schema: {missing_in_schema}")
 
+          # --- version numbers agree ---
+          version = str(cfg.get("version"))
+          for path, text in [
+              ("apex_trading/rootfs/opt/apex/server.py", f'APP_VERSION   = "{version}"'),
+              ("README.md", f"version-{version}-"),
+              ("CHANGELOG.md", f"## [{version}]"),
+          ]:
+              if text not in open(path, encoding="utf-8").read():
+                  errors.append(f"{path} does not mention version {version}")
+
           # --- repository.json ---
           with open("repository.json") as f:
               repo = json.load(f)
@@ -75,11 +88,8 @@ jobs:
 
       - name: Check shell scripts
         run: |
-          for f in install.sh \
-              apex_trading/rootfs/etc/s6-overlay/s6-rc.d/apex/run \
-              apex_trading/rootfs/etc/s6-overlay/s6-rc.d/init-apex/run; do
-            [ -f "$f" ] && bash -n "$f" && echo "✓ $f" || exit 1
-          done
+          bash -n install.sh
+          sh -n apex_trading/rootfs/opt/apex/run.sh
 
       - name: Check required files exist
         run: |
@@ -88,10 +98,7 @@ jobs:
             "apex_trading/Dockerfile"
             "apex_trading/rootfs/opt/apex/server.py"
             "apex_trading/rootfs/opt/apex/static/index.html"
-            "apex_trading/rootfs/etc/s6-overlay/s6-rc.d/apex/run"
-            "apex_trading/rootfs/etc/s6-overlay/s6-rc.d/apex/type"
-            "apex_trading/rootfs/etc/s6-overlay/s6-rc.d/init-apex/run"
-            "apex_trading/rootfs/etc/s6-overlay/s6-rc.d/init-apex/type"
+            "apex_trading/rootfs/opt/apex/run.sh"
             "apex_trading/translations/en.json"
             "repository.json"
             "install.sh"

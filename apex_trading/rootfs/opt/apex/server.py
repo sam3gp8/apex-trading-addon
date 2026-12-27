@@ -31,6 +31,7 @@ UI_SETTINGS   = Path("/config/apex_trading/apex_settings.json")
 USER_VAULT    = Path("/config/apex_trading/apex_user.json")
 STATIC_DIR    = Path("/opt/apex/static")
 PORT          = 7123
+APP_VERSION   = "1.69.39"  # keep in step with version in apex_trading/config.yaml
 SUPERVISOR_TOKEN = os.environ.get("SUPERVISOR_TOKEN", "")
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -321,7 +322,7 @@ for handler in logging.root.handlers:
 log = logging.getLogger("apex")
 STARTUP_TIME = int(time.time())
 
-log.info("=== APEX Trading AI v%s ===", OPT.get("version", "1.69.39"))
+log.info("=== APEX Trading AI v%s ===", APP_VERSION)
 log.info("options.json:   trading_mode=%s market_data=%s broker_platform=%s",
          OPT["trading_mode"], OPT["market_data_source"], OPT["broker_platform"] or "(none)")
 log.info("effective:      broker=%s has_claude_key=%s has_broker_key=%s",
@@ -3827,7 +3828,7 @@ async def set_capital(req):
 @routes.get("/api/config")
 async def get_config(req):
     return web.json_response({
-        "version":             "1.0.0",
+        "version":             APP_VERSION,
         "tradingMode":         OPT["trading_mode"],
         "riskLevel":           OPT["risk_level"],
         "taxBracket":          OPT["tax_bracket"],
@@ -5012,7 +5013,7 @@ async def vault_save_now(req):
 async def health(req):
     return web.json_response({
         "status":             "ok",
-        "version":            "1.0.0",
+        "version":            APP_VERSION,
         "startup_time":       STARTUP_TIME,
         # Counts for smart poll — client skips fetch when unchanged
         "analyses_count":     len(ANALYSES),
