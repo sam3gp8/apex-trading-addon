@@ -1,5 +1,9 @@
 # Changelog — APEX Trading AI
 
+## [1.69.39] - 2026-04-16
+### Notes
+- Current add-on version. The changes made in 1.69.20 through 1.69.39 were not recorded here when they were made.
+
 ## [1.69.19] - 2026-04-14
 ### Fixed
 - Bot Rules sidebar link appearing in wrong location (orphaned `<li>` prepended before `<!DOCTYPE>`)

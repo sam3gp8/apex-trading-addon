@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/badge/version-1.69.19-teal)](https://github.com/sam3gp8/apex-trading-addon/releases)
+[![Version](https://img.shields.io/badge/version-1.69.39-teal)](https://github.com/sam3gp8/apex-trading-addon/releases)
 [![HA Addon](https://img.shields.io/badge/Home%20Assistant-Add--on-41BDF5?logo=home-assistant)](https://www.home-assistant.io/addons/)
 [![License](https://img.shields.io/github/license/sam3gp8/apex-trading-addon)](LICENSE)
 
@@ -57,7 +57,7 @@ curl -fsSL https://raw.githubusercontent.com/sam3gp8/apex-trading-addon/main/ins
 
 ### Manual (Samba)
 
-1. Download the [latest release zip](https://github.com/sam3gp8/apex-trading-addon/releases/latest)
+1. Download the [current code as a zip](https://github.com/sam3gp8/apex-trading-addon/archive/refs/heads/main.zip)
 2. Unzip and copy `apex_trading/` to the HA `addons` share
 3. **Settings → Add-ons → Store → ⋮ → Check for updates**
 
